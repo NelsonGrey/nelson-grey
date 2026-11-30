@@ -109,6 +109,16 @@
         "source": "/support.html",
         "destination": "https://nelsongrey.com/games/modulo-squares/support",
         "type": 301
+      },
+      {
+        "source": "/how-to-play",
+        "destination": "https://nelsongrey.com/games/modulo-squares/how-to-play",
+        "type": 301
+      },
+      {
+        "source": "/how-to-play.html",
+        "destination": "https://nelsongrey.com/games/modulo-squares/how-to-play",
+        "type": 301
       }
     ],
     "headers": [
