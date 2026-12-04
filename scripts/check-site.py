@@ -233,6 +233,60 @@ def check_modulo_squares() -> list[str]:
     return errors
 
 
+COOKIE_PAGES = [
+    Path("cookies.html"),
+    Path("games/modulo-squares/cookies.html"),
+    Path("games/intercept-echo/cookies.html"),
+    Path("games/memory-survival/cookies.html"),
+]
+
+
+def check_consent() -> list[str]:
+    """GA4 is installed once, in consent.js, on every page this site serves."""
+    errors = []
+    path = ROOT / "consent.js"
+    if not path.is_file():
+        return ["consent.js: missing"]
+    text = path.read_text(encoding="utf-8")
+    for token in (
+        'var GA_ID = "G-1EY4G3KS4F"',
+        'gtag("config", GA_ID)',
+        'gtag("event", "app_store_click"',
+        'transport_type: "beacon"',
+        'send_to: GA_ID',
+        'analytics_storage: "denied"',
+        'ad_storage: "denied"',
+        "GTM-N7NQ6PMN",
+        "&l=gtmDataLayer",
+        'STORAGE_KEY = "ng-consent"',
+    ):
+        if token not in text:
+            errors.append(f"consent.js: missing {token}")
+    if len(re.findall(r"(?<!function )loadGTM\(", text)) != 2:
+        errors.append("consent.js: GTM should load only for a stored grant and for Accept")
+    if 'gtag("config", GA_ID)' not in text:
+        errors.append("consent.js: GA4 config is missing")
+    if "firebase.modulosquares.json" in text:
+        errors.append("consent.js: do not couple analytics to the redirect site config")
+    for page in site_pages():
+        rel = page.relative_to(ROOT)
+        if "redirect-sites" in rel.parts:
+            continue
+        if 'src="/consent.js"' not in page.read_text(encoding="utf-8"):
+            errors.append(f"{rel}: missing /consent.js")
+    for rel in COOKIE_PAGES:
+        page = ROOT / rel
+        body = page.read_text(encoding="utf-8") if page.is_file() else ""
+        if "G-1EY4G3KS4F" not in body:
+            errors.append(f"{rel}: cookie policy should name the GA4 measurement ID")
+        if "Google Tag Manager loads only after you accept" not in body:
+            errors.append(f"{rel}: cookie policy should keep GTM behind Accept")
+    privacy = (ROOT / "privacy.html").read_text(encoding="utf-8")
+    if "Google Analytics 4" not in privacy:
+        errors.append("privacy.html: should describe Google Analytics 4")
+    return errors
+
+
 def main() -> int:
     errors = []
     pages = 0
@@ -268,6 +322,7 @@ def main() -> int:
     errors.extend(check_sitemap())
     errors.extend(check_modulo_squares())
     errors.extend(check_breadcrumbs())
+    errors.extend(check_consent())
     for name in JSON_FILES:
         path = ROOT / name
         if path.exists():

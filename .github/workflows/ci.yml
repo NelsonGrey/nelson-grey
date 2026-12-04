@@ -16,6 +16,8 @@ jobs:
       - uses: actions/checkout@v7
       - name: Validate HTML references and JSON config
         run: python3 scripts/check-site.py
+      - name: Check GA4 consent behavior
+        run: node scripts/check-consent.js
       - name: Validate workflow YAML
         run: |
           pip install --quiet pyyaml
