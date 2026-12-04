@@ -87,3 +87,7 @@ jobs:
           service_account: github-deploy@nelson-grey-prod.iam.gserviceaccount.com
       - name: Deploy to nelson-grey-prod
         run: npx --yes firebase-tools@15 deploy --only hosting --project nelson-grey-prod --non-interactive
+      # Second Hosting site in the same project. Reuses the auth step above.
+      # github-deploy needs permission to release modulosquares-redirect, not only the default site.
+      - name: Deploy modulosquares.com redirect site
+        run: npx --yes firebase-tools@15 deploy --only hosting --config firebase.modulosquares.json --project nelson-grey-prod --non-interactive
