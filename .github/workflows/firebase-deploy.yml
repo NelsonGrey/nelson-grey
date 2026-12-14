@@ -3,6 +3,7 @@ name: Deploy to Firebase Hosting
 on:
   push:
     branches: [develop, staging, main]
+  workflow_dispatch:
 
 concurrency:
   group: firebase-deploy-${{ github.ref_name }}
