@@ -83,10 +83,10 @@ GAME_NAMES = {
     "memory-survival": "Memory Survival",
 }
 PAGE_NAMES = {
-    "plans": "Plans",
+    "plans": "Services",
     "deliverables": "Deliverables",
     "privacy": "Privacy",
-    "results": "Results",
+    "results": "Experience",
     "solutions": "Solutions",
     "support": "Support",
     "terms": "Terms",

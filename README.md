@@ -13,7 +13,7 @@
   - [Deploy Commands](#deploy-commands)
   - [Automated Deploys](#automated-deploys)
 
-This repository contains the public-facing business website for Nelson Grey, an artificial intelligence fueled consulting and creative publishing company.
+This repository contains the public-facing business website for Nelson Grey, an independent fractional solutions architecture and virtual CIO advisory practice serving growing businesses.
 
 ## Stack
 
@@ -27,8 +27,8 @@ This repository contains the public-facing business website for Nelson Grey, an 
 - `app.js`: Interaction behavior (mobile navigation, reveal animations, contact UX)
 - `dev-server.js`: Local static server for development and preview
 - `marketing/developer-profile-kit-2026-08/`: Working developer-profile brand, platform, and promotional assets; excluded from Firebase Hosting
-- `games/index.html`: Games hub linked from the main navigation
-- `games/<game-slug>/`: Public pages for a Nelson Grey game, reusing this site's design system and linked from `/games`
+- `games/index.html`: Direct-access games directory, separate from advisory navigation
+- `games/<game-slug>/`: Public pages for a Nelson Grey game, reusing this site's design system and available at its direct URL
 
 ## Run Locally
 
@@ -44,7 +44,7 @@ http://127.0.0.1:4173
 
 ## Direction
 
-The repository holds the public Nelson Grey site and the game pages under `games/<game-slug>/`. The Games page in the main navigation links to those games. The old modulosquares.com host is configured in the separate Modulo Squares repository, not here.
+The repository holds the public Nelson Grey site and the game pages under `games/<game-slug>/`. The advisory website focuses on technology leadership, services, sample deliverables, experience, and inquiries. Game pages remain available at their direct URLs and are not linked from advisory navigation. The old modulosquares.com host is configured in the separate Modulo Squares repository, not here.
 
 ## Firebase Environments
 
