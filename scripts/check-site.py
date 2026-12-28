@@ -81,6 +81,7 @@ GAME_NAMES = {
 }
 PAGE_NAMES = {
     "plans": "Plans",
+    "deliverables": "Deliverables",
     "privacy": "Privacy",
     "results": "Results",
     "solutions": "Solutions",
@@ -116,6 +117,8 @@ def check_sitemap() -> list[str]:
     locs = [(node.text or "").strip() for node in root.findall("sm:url/sm:loc", SITEMAP_NS)]
     if "https://nelsongrey.com/games" not in locs:
         errors.append("sitemap.xml: missing https://nelsongrey.com/games")
+    if "https://nelsongrey.com/deliverables" not in locs:
+        errors.append("sitemap.xml: missing https://nelsongrey.com/deliverables")
     for loc in locs:
         if trailing_slash_url(loc):
             errors.append(f"sitemap.xml: trailing slash in {loc}")
