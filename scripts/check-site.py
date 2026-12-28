@@ -29,6 +29,7 @@ class Page(HTMLParser):
         self.viewport = False
         self.description = False
         self.refs = []
+        self.links = []
         self.canonical = None
         self.og_url = None
 
@@ -47,6 +48,8 @@ class Page(HTMLParser):
                 self.description = True
             if a.get("property") == "og:url":
                 self.og_url = a.get("content")
+        if tag == "a" and a.get("href"):
+            self.links.append(a["href"])
         for attr in ("href", "src"):
             if tag in ("a", "link", "script", "img", "source") and a.get(attr):
                 self.refs.append(a[attr])
@@ -305,6 +308,19 @@ def main() -> int:
                     errors.append(f"{rel}: missing {label}")
             if page.name != "404.html" and not parser.description:
                 errors.append(f"{rel}: missing meta description")
+            # Games are direct-access sites, not part of advisory navigation.
+            for link in parser.links:
+                parsed = urlparse(link)
+                if parsed.netloc and parsed.netloc != urlparse(ORIGIN).netloc:
+                    continue
+                target = local_target(site, page, parsed.path if parsed.netloc else link)
+                if target is None:
+                    continue
+                games_root = site / "games"
+                if target == games_root or target == games_root / "index.html" or (
+                    rel.parent == Path(".") and target.is_relative_to(games_root)
+                ):
+                    errors.append(f"{rel}: game sites must be accessed directly, not via {link!r}")
             for ref in parser.refs:
                 parsed_ref = urlparse(ref)
                 if not parsed_ref.scheme and not parsed_ref.netloc and parsed_ref.path.endswith(".html"):
