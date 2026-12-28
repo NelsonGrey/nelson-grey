@@ -1000,3 +1000,81 @@ h3 {
     transform: none;
   }
 }
+
+/* Fractional advisory: reuse existing surface, typography and color tokens. */
+.advisory-site .main-nav { gap: 0.85rem; }
+.advisory-site .brand { flex-shrink: 0; }
+.advisory-site .main-nav a { white-space: nowrap; }
+.advisory-site .footer-primary, .advisory-site .footer-utility { gap: 0.35rem 0.85rem; }
+.advisory-site .footer-top { gap: 0.85rem; }
+.advisory-site .hero h1 { max-width: 16ch; }
+.advisory-hero h1 { max-width: 22ch; }
+.advisory-hero .lede { max-width: 78ch; }
+.advisory-section { padding-top: 1.5rem; padding-bottom: 2.5rem; }
+.advisory-section h2 { max-width: 30ch; }
+.advisory-plan-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.advisory-plan-grid .plan-price { color: var(--teal); font-weight: 700; margin-top: 0.7rem; }
+.advisory-detail { padding: clamp(1rem, 3vw, 2rem); }
+.advisory-detail h2 { font-size: clamp(1.85rem, 3.5vw, 2.8rem); }
+.advisory-detail h3 { font-family: "Space Grotesk", "Segoe UI", sans-serif; font-size: 1.15rem; margin-bottom: 0.6rem; }
+.advisory-columns, .experience-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.advisory-columns > div { border-top: 1px solid var(--line); padding-top: 1rem; }
+.advisory-columns ol, .advisory-columns ul { margin: 0; padding-left: 1.25rem; }
+.advisory-columns li + li { margin-top: 0.7rem; }
+.advisory-note, .sponsor-note { border-left: 4px solid var(--teal); padding: 1rem 1.25rem; background: var(--mist); border-radius: var(--radius); margin: 1.5rem 0; }
+.advisory-note p:last-child, .sponsor-note p:last-child { margin-bottom: 0; }
+.disclosure { margin-top: 0; }
+.disclosure strong { display: block; margin-bottom: 0.5rem; }
+.deliverable-tabs { display: flex; gap: 0.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
+.deliverable-tabs[hidden], .deliverable-panel[hidden] { display: none; }
+.deliverable-tabs button { flex: 1 1 0; background: var(--paper-2); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.8rem; font: inherit; font-weight: 700; cursor: pointer; }
+.deliverable-tabs button[aria-selected="true"] { background: var(--navy); color: var(--paper-2); border-color: var(--teal); box-shadow: inset 0 -3px var(--gold); }
+.deliverable-tabs button:focus-visible, .deliverable-panel:focus-visible, .table-scroll:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.deliverable-panel { padding-top: 1.5rem; min-width: 0; }
+.sample-card { min-height: 0; margin: 1rem 0; padding: clamp(1rem, 2.8vw, 1.75rem); min-width: 0; }
+.sample-card h3 { margin-bottom: 1rem; }
+.sample-card .sponsor-note { margin: 1.25rem 0 0; }
+.sponsor-note h4 { margin: 0 0 0.4rem; font-size: 1rem; }
+.table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; border: 1px solid var(--line); border-radius: var(--radius); }
+.sample-table { width: 100%; min-width: 700px; border-collapse: collapse; font-size: 0.92rem; line-height: 1.45; text-align: left; }
+.sample-table th, .sample-table td { padding: 0.75rem; vertical-align: top; border-bottom: 1px solid var(--line); }
+.sample-table thead th { background: var(--navy); color: var(--paper-2); }
+.sample-table tbody th { color: var(--ink); min-width: 8rem; }
+.sample-table tbody tr:nth-child(even) { background: var(--mist); }
+.sample-table tbody tr:last-child > * { border-bottom: 0; }
+.sample-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; list-style: none; padding: 0; margin: 0 0 1rem; }
+.sample-kpis li { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2); padding: 0.8rem; }
+.flow-figure { margin: 0 auto; width: 100%; max-width: 550px; }
+.flow-map { display: block; width: 100%; height: auto; }
+.flow-nodes rect { fill: var(--mist); stroke: var(--teal); stroke-width: 1.3; }
+.flow-nodes .flow-risk { fill: var(--gold-soft); stroke: var(--coral); }
+.flow-edges path { fill: none; stroke: var(--teal); stroke-width: 1.7; marker-end: url(#flow-arrow); }
+.flow-edges .manual { stroke: var(--coral); stroke-dasharray: 5 3; }
+.flow-labels, .flow-edge-labels { font-family: "Space Grotesk", "Segoe UI", sans-serif; text-anchor: middle; fill: var(--ink); }
+.flow-labels { font-size: 12px; font-weight: 700; }
+.flow-labels tspan { font-size: 10.5px; font-weight: 400; }
+.flow-edge-labels { font-size: 10px; fill: var(--ink-soft); }
+.flow-figure figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.84rem; margin-top: 0.7rem; }
+.legend-line { width: 1.8rem; border-top: 2px solid var(--teal); }
+.legend-line.manual { border-color: var(--coral); border-top-style: dashed; }
+@media (max-width: 900px) {
+  .advisory-site .main-nav { display: none; }
+  .advisory-site .menu-toggle { display: inline-flex; }
+  .advisory-site .mobile-nav.open { display: grid; }
+}
+@media (max-width: 760px) {
+  .advisory-plan-grid, .advisory-columns, .experience-grid, .sample-kpis { grid-template-columns: 1fr; }
+  .deliverable-tabs { flex-direction: column; }
+  .advisory-site .footer-primary, .advisory-site .footer-utility { gap: 0.25rem 0.75rem; }
+  .advisory-site .hero h1, .advisory-hero h1 { max-width: none; }
+  .advisory-section { padding-top: 1rem; padding-bottom: 1.75rem; }
+}
+
+/* Keep the same fixed-page composition without reserving a guessed footer height. */
+.advisory-site { display: grid; grid-template-rows: var(--header-height) minmax(0, 1fr) auto; }
+.advisory-site .site-header { position: relative; left: auto; top: auto; transform: none; }
+.advisory-site main { position: relative; inset: auto; min-height: 0; }
+.advisory-site .site-footer { position: relative; inset: auto; }
+.diagram-scroll { overflow-x: auto; max-width: 100%; }
+.flow-map { min-width: 420px; }
+.diagram-scroll:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
