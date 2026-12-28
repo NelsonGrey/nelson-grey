@@ -1078,3 +1078,83 @@ h3 {
 .diagram-scroll { overflow-x: auto; max-width: 100%; }
 .flow-map { min-width: 420px; }
 .diagram-scroll:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+
+
+/* Long-form policy and support pages: retain the advisory typography and palette. */
+.policy-page {
+  padding-top: clamp(2rem, 5vw, 4rem);
+  padding-bottom: 3rem;
+  overflow-wrap: break-word;
+}
+.policy-page .policy-header {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.policy-page h1 {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+.policy-page .policy-date {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+.policy-page .policy-intro {
+  font-size: 1.15rem;
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+.policy-section {
+  margin-top: 1.9rem;
+}
+.policy-section h2 {
+  max-width: none;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  line-height: 1.2;
+  margin-bottom: 0.7rem;
+}
+.policy-section p,
+.policy-section li,
+.policy-section dd {
+  line-height: 1.7;
+}
+.policy-section ul {
+  padding-left: 1.4rem;
+  margin-bottom: 1rem;
+  color: var(--ink-soft);
+}
+.policy-section li + li {
+  margin-top: 0.5rem;
+}
+.policy-storage {
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+  border-radius: var(--radius);
+  margin: 1.1rem 0;
+}
+.policy-storage > div {
+  padding: 1rem 1.2rem;
+}
+.policy-storage > div + div {
+  border-top: 1px solid var(--line);
+}
+.policy-storage dt {
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+.policy-storage dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.policy-storage code {
+  overflow-wrap: anywhere;
+}
+.policy-action {
+  margin: 1rem 0 1.2rem;
+}
+.policy-page .policy-action a.btn-ghost {
+  color: var(--ink);
+  text-decoration: none;
+}
+.policy-page .policy-action a.btn-ghost:hover {
+  color: var(--navy);
+}
