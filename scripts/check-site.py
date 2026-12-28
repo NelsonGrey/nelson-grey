@@ -283,13 +283,27 @@ def check_consent() -> list[str]:
     for rel in COOKIE_PAGES:
         page = ROOT / rel
         body = page.read_text(encoding="utf-8") if page.is_file() else ""
-        if "G-1EY4G3KS4F" not in body:
-            errors.append(f"{rel}: cookie policy should name the GA4 measurement ID")
-        if "Google Tag Manager loads only after you accept" not in body:
-            errors.append(f"{rel}: cookie policy should keep GTM behind Accept")
+        if rel == Path("cookies.html"):
+            for disclosure in (
+                "Google Analytics",
+                "Analytics cookies are disabled unless you accept",
+                "limited usage information without using analytics cookies",
+                "Additional analytics tools load only after you accept",
+                'id="cookie-manage"',
+            ):
+                if disclosure not in body:
+                    errors.append(f"{rel}: missing public consent disclosure or control: {disclosure}")
+            for detail in ("G-1EY4G3KS4F", "GTM-N7NQ6PMN", "ng-consent", "ng_env_gate_email"):
+                if detail in body:
+                    errors.append(f"{rel}: avoid exposing implementation identifiers in policy copy")
+        else:
+            if "G-1EY4G3KS4F" not in body:
+                errors.append(f"{rel}: cookie policy should name the GA4 measurement ID")
+            if "Google Tag Manager loads only after you accept" not in body:
+                errors.append(f"{rel}: cookie policy should keep GTM behind Accept")
     privacy = (ROOT / "privacy.html").read_text(encoding="utf-8")
-    if "Google Analytics 4" not in privacy:
-        errors.append("privacy.html: should describe Google Analytics 4")
+    if "Google Analytics" not in privacy:
+        errors.append("privacy.html: should describe Google Analytics")
     return errors
 
 
